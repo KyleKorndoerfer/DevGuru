@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:DevGuru.Features.JsonFormatter"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="DevGuru.Features.JsonFormatter.JsonFormatterView"
+             x:DataType="vm:JsonFormatterViewModel">
+    <Grid RowDefinitions="*, Auto, Auto, *" RowSpacing="12" Margin="24">
+        <TextBox Text="{Binding Input}" AcceptsReturn="True" />
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+            <Button Content="Format"
+                    Command="{Binding FormatCommand}" />
+            <Button Content="Minify"
+                    Command="{Binding MinifyCommand}" />
+        </StackPanel>
+        <TextBlock Grid.Row="2" Text="{Binding Error}"
+                   Foreground="Red" TextWrapping="Wrap" />
+        <TextBox Grid.Row="3" Text="{Binding Output}"
+                 IsReadOnly="True" AcceptsReturn="True" />
+    </Grid>
+</UserControl>
