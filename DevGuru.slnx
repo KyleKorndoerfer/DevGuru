@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="DevGuru.Browser/DevGuru.Browser.csproj" />
+  <Project Path="DevGuru.Desktop/DevGuru.Desktop.csproj" />
+  <Project Path="DevGuru/DevGuru.csproj" />
+</Solution>
