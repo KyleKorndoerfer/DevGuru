@@ -2,45 +2,45 @@
 # Labels on merged pull requests decide which section a change lands in and how much the
 # next version number goes up. The autolabeler below adds most labels automatically.
 
-name-template: 'v$RESOLVED_VERSION'
-tag-template: 'v$RESOLVED_VERSION'
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
 
 categories:
-  - title: '🚀 Features'
+  - title: "🚀 Features"
     semver-increment: minor
     when:
-      labels: ['feature', 'enhancement']
-  - title: '🐛 Bug fixes'
+      labels: ["feature", "enhancement"]
+  - title: "🐛 Bug fixes"
     when:
-      labels: ['fix', 'bugfix', 'bug']
-  - title: '🏗️ Infrastructure'
+      labels: ["fix", "bugfix", "bug"]
+  - title: "🏗️ Infrastructure"
     when:
-      label: 'infrastructure'
-  - title: '📝 Documentation'
+      label: "infrastructure"
+  - title: "📝 Documentation"
     when:
-      label: 'documentation'
-  - title: '⬆️ Dependencies'
+      label: "documentation"
+  - title: "⬆️ Dependencies"
     collapse-after: 3
     when:
-      label: 'dependencies'
-  - title: '🧰 Maintenance'
+      label: "dependencies"
+  - title: "🧰 Maintenance"
     when:
-      label: 'chore'
-  - type: 'pre-exclude'
+      label: "chore"
+  - type: "pre-exclude"
     when:
-      label: 'skip-changelog'
-  - type: 'version-resolver'
-    semver-increment: 'major'
+      label: "skip-changelog"
+  - type: "version-resolver"
+    semver-increment: "major"
     when:
-      label: 'major'
-  - type: 'version-resolver'
-    semver-increment: 'minor'
+      label: "major"
+  - type: "version-resolver"
+    semver-increment: "minor"
     when:
-      label: 'minor'
-  - type: 'version-resolver'
-    semver-increment: 'patch'
+      label: "minor"
+  - type: "version-resolver"
+    semver-increment: "patch"
 
-change-template: '- $TITLE (#$NUMBER) $AUTHORS'
+change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS"
 # Escape characters that would otherwise turn titles into mentions or markup.
 change-title-escapes: '\<*_&'
 
@@ -53,30 +53,30 @@ template: |
 
 # Labels added to pull requests as they are opened or edited.
 autolabeler:
-  - labels: ['documentation']
+  - labels: ["documentation"]
     files:
-      - '*.md'
-      - 'docs/**'
-  - labels: ['infrastructure']
+      - "*.md"
+      - "docs/**"
+  - labels: ["infrastructure"]
     files:
-      - 'infra/**'
-      - '.github/**'
-  - labels: ['dependencies']
+      - "infra/**"
+      - ".github/**"
+  - labels: ["dependencies"]
     files:
-      - 'Directory.Packages.props'
-      - 'global.json'
+      - "Directory.Packages.props"
+      - "global.json"
     branch:
       - '/^dependabot\/.+/'
-  - labels: ['bug']
+  - labels: ["bug"]
     branch:
       - '/^(fix|bugfix|hotfix)\/.+/'
     title:
       - '/^fix(\(.+\))?!?:/i'
-  - labels: ['feature']
+  - labels: ["feature"]
     branch:
       - '/^(feature|feat)\/.+/'
     title:
       - '/^feat(\(.+\))?!?:/i'
-  - labels: ['chore']
+  - labels: ["chore"]
     title:
       - '/^(chore|refactor|test|ci|build)(\(.+\))?!?:/i'
