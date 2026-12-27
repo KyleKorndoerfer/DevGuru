@@ -1,4 +1,3 @@
-using System.IO;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -18,7 +17,7 @@ public partial class XmlFormatterViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(FormatCommand))]
     [NotifyCanExecuteChangedFor(nameof(MinifyCommand))]
-    public string _input = string.Empty;
+    private string _input = string.Empty;
 
     /// <summary>
     /// Output XML after formatting has been applied.
