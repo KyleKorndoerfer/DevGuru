@@ -16,16 +16,18 @@ public partial class JsonFormatterViewModel : ViewModelBase
     /// Input JSON to be formatted.
     /// </summary>
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(FormatCommand))]
+    [NotifyCanExecuteChangedFor(nameof(MinifyCommand))]
     private string _input = string.Empty;
 
     /// <summary>
-    /// Output JSON after foramtting has been applied.
+    /// Output JSON after formatting has been applied.
     /// </summary>
     [ObservableProperty]
     private string _output = string.Empty;
 
     /// <summary>
-    /// Error message if there was an issue foramtting the JSON.
+    /// Error message if there was an issue formatting the JSON.
     /// </summary>
     [ObservableProperty]
     private string _error = string.Empty;
@@ -45,7 +47,7 @@ public partial class JsonFormatterViewModel : ViewModelBase
     /// <summary>
     /// Formats the input JSON using the options selected.
     /// </summary>
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(HasInput))]
     private void Format()
     {
         var options = new JsonWriterOptions
@@ -62,7 +64,7 @@ public partial class JsonFormatterViewModel : ViewModelBase
     /// <summary>
     /// Minifies the input JSON.
     /// </summary>
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(HasInput))]
     private void Minify()
     {
         var options = new JsonWriterOptions
@@ -72,6 +74,14 @@ public partial class JsonFormatterViewModel : ViewModelBase
         };
 
         FormatJson(options);
+    }
+
+    [RelayCommand]
+    private void Clear()
+    {
+        Input = string.Empty;
+        Output = string.Empty;
+        Error = string.Empty;
     }
 
     /// <summary>
@@ -98,4 +108,6 @@ public partial class JsonFormatterViewModel : ViewModelBase
             Error = ex.Message;
         }
     }
+
+    private bool HasInput => !string.IsNullOrEmpty(Input);
 }
