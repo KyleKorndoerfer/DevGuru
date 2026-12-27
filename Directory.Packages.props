@@ -1,22 +1,31 @@
 <Project>
-    <!-- https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management -->
-    <PropertyGroup>
-        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    </PropertyGroup>
-    <ItemGroup>
-        <!-- Avalonia packages -->
-        <!-- Important: keep version in sync! -->
-        <PackageVersion Include="Avalonia" Version="12.2.2" />
-        <PackageVersion Include="Avalonia.Themes.Fluent2" Version="12.2.2" />
-        <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.2" />
-        <PackageVersion Include="Avalonia.Desktop" Version="12.2.2" />
-        <PackageVersion Include="Avalonia.iOS" Version="12.2.2" />
-        <PackageVersion Include="Avalonia.Browser" Version="12.2.2" />
-        <PackageVersion Include="Avalonia.Android" Version="12.2.2" />
-        <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
+  <!-- https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
 
-        <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  <PropertyGroup>
+    <!-- Important: Kepp the Avalonia Package versions in sync! -->
+    <AvaloniaVersion>12.2.2</AvaloniaVersion>
+    <AvaloniaDiagnosticsVersion>2.2.3</AvaloniaDiagnosticsVersion>
+  </PropertyGroup>
 
-        <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.2" />
-    </ItemGroup>
+  <ItemGroup>
+    <!-- Avalonia packages -->
+    <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Themes.Fluent2" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.iOS" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Browser" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="Avalonia.Android" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="$(AvaloniaDiagnosticsVersion)" />
+
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+
+    <PackageVersion Include="Shouldly" Version="4.3.0" />
+
+    <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.2" />
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="3.2.2" />
+  </ItemGroup>
 </Project>

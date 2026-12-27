@@ -51,7 +51,7 @@ public partial class XmlFormatterViewModel : ViewModelBase
     {
         var settings = new XmlWriterSettings
         {
-            Encoding = Encoding.UTF8,
+            Encoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
             Indent = true,
             IndentChars = new string(UseSpaces ? ' ' : '\t', IndentSize),
             NewLineOnAttributes = true,
@@ -69,7 +69,7 @@ public partial class XmlFormatterViewModel : ViewModelBase
     {
         var settings = new XmlWriterSettings
         {
-            Encoding = Encoding.UTF8,
+            Encoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false),
             Indent = false,
             NewLineOnAttributes = false,
             OmitXmlDeclaration = true,

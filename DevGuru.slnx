@@ -1,5 +1,10 @@
 <Solution>
-  <Project Path="src/DevGuru.Browser/DevGuru.Browser.csproj" />
-  <Project Path="src/DevGuru.Desktop/DevGuru.Desktop.csproj" />
-  <Project Path="src/DevGuru/DevGuru.csproj" />
+  <Folder Name="/Source/">
+    <Project Path="src/DevGuru.Browser/DevGuru.Browser.csproj" />
+    <Project Path="src/DevGuru.Desktop/DevGuru.Desktop.csproj" DefaultStartup="true" />
+    <Project Path="src/DevGuru/DevGuru.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="test/DevGuru.UnitTests/DevGuru.UnitTests.csproj" />
+  </Folder>
 </Solution>
