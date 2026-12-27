@@ -1,8 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,7 +20,7 @@
 
   <!--
     Dynamically download the JetBrains Mono v2.304 TrueType Font
-    This keeps the font from being comitted to our source tree (~270KB) but could be  brittle if GitHub is having issues
+    This keeps the font from being comitted to our source tree (~270KB) but could be brittle if GitHub is having issues
   -->
   <PropertyGroup>
     <CodeFontUrl>https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Regular.ttf</CodeFontUrl>

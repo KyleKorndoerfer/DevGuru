@@ -1,34 +1,32 @@
-using System;
-using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+
+using DevGuru.Features.About;
+using DevGuru.Features.Home;
+using DevGuru.Features.JsonFormatter;
+using DevGuru.Features.Settings;
+using DevGuru.Features.XmlFormatter;
 using DevGuru.ViewModels;
+using DevGuru.Views;
 
 namespace DevGuru;
 
 /// <summary>
 /// Given a view model, returns the corresponding view if possible.
 /// </summary>
-[RequiresUnreferencedCode(
-    "Default implementation of ViewLocator involves reflection which may be trimmed away.",
-    Url = "https://docs.avaloniaui.net/docs/concepts/view-locator")]
 public class ViewLocator : IDataTemplate
 {
-    public Control? Build(object? param)
+    public Control? Build(object? param) => param switch
     {
-        if (param is null)
-            return null;
-
-        var name = param.GetType().FullName!.Replace("ViewModel", "View", StringComparison.Ordinal);
-        var type = Type.GetType(name);
-
-        if (type != null)
-        {
-            return (Control)Activator.CreateInstance(type)!;
-        }
-
-        return new TextBlock { Text = "Not Found: " + name };
-    }
+        null => null,
+        MainViewModel => new MainView(),
+        AboutViewModel => new AboutView(),
+        HomeViewModel => new HomeView(),
+        JsonFormatterViewModel => new JsonFormatterView(),
+        SettingsViewModel => new SettingsView(),
+        XmlFormatterViewModel => new XmlFormatterView(),
+        _ => new TextBlock { Text = $"No view for {param.GetType().Name}" }
+    };
 
     public bool Match(object? data)
     {
