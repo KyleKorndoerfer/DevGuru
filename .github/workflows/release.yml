@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  # desktop:
+  #   name: Desktop (${{ matrix.rid }})
+  #   needs: build
+  #   permissions:
+  #     contents: write
+  #   runs-on: ${{ matrix.os }}
+  #   timeout-minutes: 15
+  #   strategy:
+  #     fail-fast: false
+  #     matrix:
+  #       include:
+  #         - { os: windows-latest, rid: win-x64 }
+  #         - { os: macos-latest, rid: osx-arm64 }
+  #         - { os: ubuntu-latest, rid: linux-x64 }
+  #   defaults:
+  #     run:
+  #       shell: bash
+  #   steps:
+  #     - name: Check out
+  #       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  #       with:
+  #         persist-credentials: false
+
+  #     - name: Setup .NET
+  #       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+  #       with:
+  #         global-json-file: global.json
+
+  #     - name: Publish
+  #       run: >
+  #         dotnet publish DevGuru.Desktop
+  #         --configuration Release
+  #         --runtime ${{ matrix.rid }}
+  #         --self-contained true
+  #         --output publish/app
+
+  #     - name: Package
+  #       id: package
+  #       run: |
+  #         mkdir dist
+  #         if [ "$RUNNER_OS" = "Windows" ]; then
+  #           (cd publish/app && 7z a "../../dist/devguru-${{ matrix.rid }}.zip" .)
+  #         else
+  #           tar -czf dist/devguru-${{ matrix.rid }}.tar.gz -C publish/app .
+  #         fi
+  #         echo "name=devguru-${{ matrix.rid }}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+  #     - name: Upload desktop app
+  #       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+  #       with:
+  #         name: ${{ steps.package.outputs.name }}
+  #         path: dist
+  #         if-no-file-found: error
+  #         retention-days: 14
+
+  #     - name: Attach to release
+  #       env:
+  #         GH_TOKEN: ${{ github.token }}
+  #         TAG: ${{ github.event.release.tag_name }}
+  #       run: gh release upload "$TAG" dist/* --clobber
