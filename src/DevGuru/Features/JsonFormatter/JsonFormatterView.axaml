@@ -6,17 +6,46 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="DevGuru.Features.JsonFormatter.JsonFormatterView"
              x:DataType="vm:JsonFormatterViewModel">
-    <Grid RowDefinitions="*, Auto, Auto, *" RowSpacing="12" Margin="24">
-        <TextBox Text="{Binding Input}" AcceptsReturn="True" />
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
-            <Button Content="Format"
-                    Command="{Binding FormatCommand}" />
-            <Button Content="Minify"
-                    Command="{Binding MinifyCommand}" />
-        </StackPanel>
-        <TextBlock Grid.Row="2" Text="{Binding Error}"
+    <Grid RowDefinitions="*, Auto, Auto, Auto, *" RowSpacing="12" Margin="24">
+        <TextBox Text="{Binding Input}" AcceptsReturn="True" PlaceholderText="Input JSON"
+                 FontFamily="{StaticResource CodeFont}" />
+        <Grid Grid.Row="1" ColumnDefinitions="*, Auto" Margin="0">
+            <!-- Left: actions -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10">
+                <Button Command="{Binding FormatCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <PathIcon Data="{StaticResource document_one_page_regular}" Width="16" />
+                        <TextBlock Text="Format" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding MinifyCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <PathIcon Data="{StaticResource arrow_minimize_vertical_regular}" Width="16" />
+                        <TextBlock Text="Minify" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <!-- Right: options -->
+            <StackPanel Grid.Row="2" Margin="2" Spacing="10"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <Label Content="Indent Size?" VerticalAlignment="Center" />
+                <Slider x:Name="slider" Value="{Binding IndentSize}"
+                        Minimum="1" Maximum="8"
+                        SmallChange="1" LargeChange="2"
+                        TickFrequency="1"
+                        IsSnapToTickEnabled="True"
+                        TickPlacement="BottomRight"
+                        Width="150" />
+                <Label Content="{Binding #slider.Value}" VerticalAlignment="Center" Margin="0 0 10 0" />
+                <CheckBox Content="Use spaces?" IsChecked="{Binding UseSpaces}" />
+            </StackPanel>
+        </Grid>
+        <TextBlock Grid.Row="3" Text="{Binding Error}"
                    Foreground="Red" TextWrapping="Wrap" />
-        <TextBox Grid.Row="3" Text="{Binding Output}"
-                 IsReadOnly="True" AcceptsReturn="True" />
+        <TextBox Grid.Row="4" Text="{Binding Output}"
+                 IsReadOnly="True" AcceptsReturn="True" PlaceholderText="Output JSON"
+                 FontFamily="{StaticResource CodeFont}" />
     </Grid>
 </UserControl>

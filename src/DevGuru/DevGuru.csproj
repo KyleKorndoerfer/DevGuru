@@ -1,10 +1,10 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
-  
+
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
   </ItemGroup>
@@ -19,4 +19,22 @@
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
+
+  <!--
+    Dynamically download the JetBrains Mono v2.304 TrueType Font
+    This keeps the font from being comitted to our source tree (~270KB) but could be  brittle if GitHub is having issues
+  -->
+  <PropertyGroup>
+    <CodeFontUrl>https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Regular.ttf</CodeFontUrl>
+    <CodeFontFolder>$(MSBuildProjectDirectory)/obj/fonts/</CodeFontFolder>
+    <CodeFontFile>$(CodeFontFolder)JetBrainsMono-Regular.ttf</CodeFontFile>
+  </PropertyGroup>
+
+  <Target Name="DownloadCodeFont" BeforeTargets="AddAvaloniaResources;_GenerateAvaloniaResourcesDependencyCache">
+    <DownloadFile SourceUrl="$(CodeFontUrl)" DestinationFolder="$(CodeFontFolder)" Retries="3" Condition="!Exists('$(CodeFontFile)')" />
+    <VerifyFileHash File="$(CodeFontFile)" Hash="a0bf60ef0f83c5ed4d7a75d45838548b1f6873372dfac88f71804491898d138f" />
+    <ItemGroup>
+      <AvaloniaResource Include="$(CodeFontFile)" Link="Assets/Fonts/JetBrainsMono-Regular.ttf" />
+    </ItemGroup>
+  </Target>
 </Project>

@@ -12,27 +12,56 @@ namespace DevGuru.Features.JsonFormatter;
 
 public partial class JsonFormatterViewModel : ViewModelBase
 {
+    /// <summary>
+    /// Input JSON to be formatted.
+    /// </summary>
     [ObservableProperty]
     private string _input = string.Empty;
 
+    /// <summary>
+    /// Output JSON after foramtting has been applied.
+    /// </summary>
     [ObservableProperty]
     private string _output = string.Empty;
 
+    /// <summary>
+    /// Error message if there was an issue foramtting the JSON.
+    /// </summary>
     [ObservableProperty]
     private string _error = string.Empty;
 
+    /// <summary>
+    /// Number of levels to indent when pretty-formatting the JSON.
+    /// </summary>
+    [ObservableProperty]
+    private int _indentSize = 2;
+
+    /// <summary>
+    /// Use tabs or spaces for indentation.
+    /// </summary>
+    [ObservableProperty]
+    private bool _useSpaces = true;
+
+    /// <summary>
+    /// Formats the input JSON using the options selected.
+    /// </summary>
     [RelayCommand]
     private void Format()
     {
         var options = new JsonWriterOptions
         {
             Indented = true,
+            IndentCharacter = UseSpaces ? ' ' : '\t',
+            IndentSize = IndentSize,
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
         };
 
         FormatJson(options);
     }
 
+    /// <summary>
+    /// Minifies the input JSON.
+    /// </summary>
     [RelayCommand]
     private void Minify()
     {
@@ -45,6 +74,10 @@ public partial class JsonFormatterViewModel : ViewModelBase
         FormatJson(options);
     }
 
+    /// <summary>
+    /// Performs the actual formatting based on the supplied <paramref name="options"/>.
+    /// </summary>
+    /// <param name="options">The options to use when formatting the input JSON.</param>
     private void FormatJson(JsonWriterOptions options)
     {
         Output = string.Empty;
