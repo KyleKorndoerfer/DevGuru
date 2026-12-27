@@ -8,7 +8,7 @@ on:
     outputs:
       artifact-name:
         description: Name of the uploaded artifact that holds the published web app.
-        value: ${{ steps.names.outputs.browser_artifact }}
+        value: ${{ jobs.build.outputs.browser_artifact }}
   push:
     branches: [main]
   workflow_dispatch:
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
-      artifact-name: ${{ steps.names.outputs.artifact }}
+      artifact-name: ${{ steps.names.outputs.browser_artifact }}
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,7 +55,7 @@ jobs:
         run: |
           dotnet publish src/DevGuru.Browser --configuration Release
           mkdir -p publish/browser
-          cp -r src/DevGuru/bin/Release/net*-browser/publish/wwwroot/. publish/browser
+          cp -r src/DevGuru.Browser/bin/Release/net*-browser/publish/wwwroot/. publish/browser
 
       - name: Name the artifacts
         id: names
