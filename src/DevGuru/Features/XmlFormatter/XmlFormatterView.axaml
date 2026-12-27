@@ -7,7 +7,7 @@
              x:Class="DevGuru.Features.XmlFormatter.XmlFormatterView"
              x:DataType="vm:XmlFormatterViewModel">
     <Grid RowDefinitions="*, auto, auto, auto, *" RowSpacing="12" Margin="24">
-        <TextBox Text="{Binding Input}" AcceptsReturn="True" PlaceholderText="Input JSON"
+        <TextBox Text="{Binding Input}" AcceptsReturn="True" PlaceholderText="Input XML"
                  FontFamily="{StaticResource CodeFont}" />
         <Grid Grid.Row="1" ColumnDefinitions="*, Auto" Margin="0">
             <!-- Left: actions -->
@@ -51,7 +51,7 @@
         <TextBlock Grid.Row="3" Text="{Binding Error}"
                    Foreground="Red" TextWrapping="Wrap" />
         <TextBox Grid.Row="4" Text="{Binding Output}"
-                 IsReadOnly="True" AcceptsReturn="True" PlaceholderText="Output JSON"
+                 IsReadOnly="True" AcceptsReturn="True" PlaceholderText="Output XML"
                  FontFamily="{StaticResource CodeFont}" />
     </Grid>
 </UserControl>
