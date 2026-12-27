@@ -24,6 +24,12 @@
                         <TextBlock Text="Minify" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
+                <Button Command="{Binding ClearCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <PathIcon Data="{StaticResource delete_regular}" Width="16" />
+                        <TextBlock Text="Clear" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
             </StackPanel>
 
             <!-- Right: options -->
