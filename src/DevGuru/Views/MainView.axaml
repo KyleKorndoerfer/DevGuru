@@ -3,7 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:DevGuru.ViewModels"
-             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="250"
+             mc:Ignorable="d" d:DesignWidth="650" d:DesignHeight="300"
              x:Class="DevGuru.Views.MainView"
              x:DataType="vm:MainViewModel">
     <Design.DataContext>
@@ -13,14 +13,23 @@
     </Design.DataContext>
 
     <Grid ColumnDefinitions="200,*">
-        <ListBox ItemsSource="{Binding Items}"
-                 SelectedItem="{Binding SelectedItem}">
-            <ListBox.ItemTemplate>
-                <DataTemplate x:DataType="vm:NavItem">
+        <TreeView ItemsSource="{Binding Items}"
+                  SelectedItem="{Binding SelectedItem}">
+            <TreeView.ItemContainerTheme>
+                <ControlTheme TargetType="TreeViewItem"
+                              BasedOn="{StaticResource {x:Type TreeViewItem}}">
+                    <Setter Property="IsExpanded" Value="True" />
+                </ControlTheme>
+            </TreeView.ItemContainerTheme>
+            <TreeView.DataTemplates>
+                <TreeDataTemplate DataType="vm:NavGroup" ItemsSource="{Binding Items}">
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                </TreeDataTemplate>
+                <DataTemplate DataType="vm:NavItem">
                     <TextBlock Text="{Binding Title}" />
                 </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
-        <ContentControl Grid.Column="1" Content="{Binding SelectedItem.Page}" />
+            </TreeView.DataTemplates>
+        </TreeView>
+        <ContentControl Grid.Column="1" Content="{Binding CurrentPage}" />
     </Grid>
 </UserControl>
