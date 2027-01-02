@@ -4,6 +4,7 @@ using DevGuru.Features.About;
 using DevGuru.Features.Home;
 using DevGuru.Features.JsonFormatter;
 using DevGuru.Features.Settings;
+using DevGuru.Features.UuidGenerator;
 using DevGuru.Features.XmlFormatter;
 
 namespace DevGuru.ViewModels;
@@ -21,6 +22,9 @@ public partial class MainViewModel : ViewModelBase
         new NavGroup("Formatters", [
             new NavItem("JSON Formatter", new JsonFormatterViewModel()),
             new NavItem("XML Formatter", new XmlFormatterViewModel()),
+        ]),
+        new NavGroup("Generators", [
+            new NavItem("UUID Generator", new UuidGeneratorViewModel()),
         ]),
         new NavItem("Settings", new SettingsViewModel()),
         new NavItem("About", new AboutViewModel()),
