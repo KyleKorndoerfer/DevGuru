@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:DevGuru.Features.UuidGenerator"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="DevGuru.Features.UuidGenerator.UuidGeneratorView"
+             x:DataType="vm:UuidGeneratorViewModel">
+    <Grid RowDefinitions="Auto, Auto, *" Margin="24" RowSpacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Label Content="How many?" VerticalAlignment="Center" />
+            <NumericUpDown Value="{Binding Count}" Width="150"
+                           Minimum="1" Maximum="100"
+                           Increment="1" />
+            <ComboBox PlaceholderText="Format..."
+                      SelectedIndex="{Binding Format}"
+                      MaxDropDownHeight="150" Width="150">
+                <ComboBoxItem Content="0">Default</ComboBoxItem>
+                <ComboBoxItem Content="1">No-hyphens</ComboBoxItem>
+                <ComboBoxItem Content="2">Braces</ComboBoxItem>
+                <ComboBoxItem Content="3">Parenthesis</ComboBoxItem>
+                <ComboBoxItem Content="4">Hexadecimal</ComboBoxItem>
+            </ComboBox>
+            <CheckBox IsChecked="{Binding IsUppercase}" Content="Uppercase?" />
+            <CheckBox IsChecked="{Binding IsRandom}" Content="Random?" />
+        </StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6">
+            <Button Command="{Binding GenerateCommand}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Data="{StaticResource new_regular}" Width="16" />
+                    <TextBlock Text="Generate" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button Command="{Binding ClearCommand}">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Data="{StaticResource delete_regular}" Width="16" />
+                    <TextBlock Text="Clear" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+        <TextBox Grid.Row="2" Text="{Binding Output}"
+                 PlaceholderText="(UUID List)"
+                 FontFamily="{StaticResource CodeFont}" />
+    </Grid>
+</UserControl>

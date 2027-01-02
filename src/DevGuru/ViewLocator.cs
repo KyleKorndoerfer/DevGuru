@@ -5,6 +5,7 @@ using DevGuru.Features.About;
 using DevGuru.Features.Home;
 using DevGuru.Features.JsonFormatter;
 using DevGuru.Features.Settings;
+using DevGuru.Features.UuidGenerator;
 using DevGuru.Features.XmlFormatter;
 using DevGuru.ViewModels;
 using DevGuru.Views;
@@ -24,6 +25,7 @@ public class ViewLocator : IDataTemplate
         HomeViewModel => new HomeView(),
         JsonFormatterViewModel => new JsonFormatterView(),
         SettingsViewModel => new SettingsView(),
+        UuidGeneratorViewModel => new UuidGeneratorView(),
         XmlFormatterViewModel => new XmlFormatterView(),
         _ => new TextBlock { Text = $"No view for {param.GetType().Name}" }
     };
